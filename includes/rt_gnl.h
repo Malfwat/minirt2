@@ -6,7 +6,7 @@
 /*   By: me <me@student.42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/23 20:14:46 by me                #+#    #+#             */
-/*   Updated: 2026/11/29 23:26:48 by me               ###   ########.fr       */
+/*   Updated: 2026/11/29 23:34:22 by me               ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,6 +35,7 @@ typedef struct s_buf
 */
 char	*gnl(int fd);
 void	free_gnl(t_buf **head);
+void	free_all(t_buf *tab[]);
 t_buf	*get_last_node(t_buf *lst);
 void	concate(char *buffer, t_buf *head);
 

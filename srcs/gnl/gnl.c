@@ -6,7 +6,7 @@
 /*   By: me <me@student.42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/23 20:09:54 by me                #+#    #+#             */
-/*   Updated: 2026/11/29 23:28:16 by me               ###   ########.fr       */
+/*   Updated: 2026/11/29 23:34:04 by me               ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -99,7 +99,7 @@ char	*gnl(int const fd)
 	int				ret;
 
 	if (fd < 0)
-		return (free_gnl(head), NULL);
+		return (free_all(head), NULL);
 	while (!head[fd] || !ft_strchr(get_last_node(head[fd])->ptr, '\n'))
 	{
 		ret = read_and_put_next(&head[fd], fd);
