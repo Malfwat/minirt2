@@ -6,7 +6,7 @@
 /*   By: me <me@student.42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 23:51:11 by me                #+#    #+#             */
-/*   Updated: 2026/11/25 00:14:12 by me               ###   ########.fr       */
+/*   Updated: 2026/11/29 01:48:47 by me               ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,8 @@ t_elem	get_elem(char *line)
 		return (sphere);
 	if (!ft_strcmp((line), CO))
 		return (cone);
+	if (!ft_strcmp(line, TR))
+		return (triangle);
 	return (none);
 }
 
@@ -48,6 +50,8 @@ t_parse_functions	get_parsefunc(t_elem elem)
 		return (get_cy);
 	if (elem == plan)
 		return (get_pl);
+	if (elem == triangle)
+		return (get_tr);
 	return (get_co);
 }
 
