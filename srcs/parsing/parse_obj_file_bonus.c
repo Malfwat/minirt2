@@ -6,7 +6,7 @@
 /*   By: me <me@student.42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 23:39:06 by me                #+#    #+#             */
-/*   Updated: 2026/11/30 00:29:42 by me               ###   ########.fr       */
+/*   Updated: 2026/11/30 00:40:05 by me               ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,16 +71,4 @@ t_err	parse_obj_file(t_fd	fd)
 	}
 	printf("v:%i, vt:%i, vn:%i, f:%i\n", count[v], count[vt], count[vn], count[f]);
 	return (ok);
-}
-
-int main(void)
-{
-	t_fd	fd;
-
-	fd = open("assets/obj/cube.obj", O_RDONLY);
-	if (fd < 0)
-		return (1);
-	parse_obj_file(fd);
-	close(fd);
-	return (0);
 }
