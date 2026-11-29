@@ -6,7 +6,7 @@
 /*   By: me <me@student.42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 01:51:46 by me                #+#    #+#             */
-/*   Updated: 2026/11/29 02:36:38 by me               ###   ########.fr       */
+/*   Updated: 2026/11/29 02:43:12 by me               ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,8 @@ bool	tr_hit(t_obj *tr, t_vec3 d, t_vec3 o, t_hit *hit)
 {
 	double	det;
 	double	inv;
+	double	u;
+	double	v;
 	t_vec3	tvec;
 	t_vec3	pvec;
 	t_vec3	qvec;
@@ -30,9 +32,11 @@ bool	tr_hit(t_obj *tr, t_vec3 d, t_vec3 o, t_hit *hit)
 		return (false);
 	inv = 1 / det;
 	tvec = sub(o, tr->tr.pos[0]);
-	tr->tr.u = scal(tvec, pvec) * inv;
+	u = scal(tvec, pvec) * inv;
 	qvec = cross(tvec, tr->tr.e1);
-	tr->tr.v = scal(d, qvec) * inv;
+	v = scal(d, qvec) * inv;
+	if (!(u >= 0 && u <= 1) || v < 0 || u + v > 1)
+		return (false);
 	hit->t = scal(tr->tr.e2, qvec) * inv;
 	hit->obj = tr;
 	hit->normal = tr->vec;
