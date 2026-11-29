@@ -6,7 +6,7 @@
 /*   By: me <me@student.42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/23 20:09:54 by me                #+#    #+#             */
-/*   Updated: 2026/11/29 23:34:04 by me               ###   ########.fr       */
+/*   Updated: 2026/11/29 23:36:56 by me               ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -98,6 +98,8 @@ char	*gnl(int const fd)
 	static t_buf	*head[4096];
 	int				ret;
 
+	if (fd >= FD_MAX)
+		return (NULL);
 	if (fd < 0)
 		return (free_all(head), NULL);
 	while (!head[fd] || !ft_strchr(get_last_node(head[fd])->ptr, '\n'))
