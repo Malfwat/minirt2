@@ -6,7 +6,7 @@
 /*   By: me <me@student.42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 23:56:34 by me                #+#    #+#             */
-/*   Updated: 2026/11/24 23:57:41 by me               ###   ########.fr       */
+/*   Updated: 2026/11/29 02:18:02 by me               ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,5 +23,7 @@ t_intersect	get_intersect_f(enum e_obj id)
 		return (cy_hit);
 	if (id == cone)
 		return (co_hit);
+	if (id == triangle)
+		return (tr_hit);
 	return ((t_intersect)0);
 }

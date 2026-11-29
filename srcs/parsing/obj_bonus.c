@@ -6,7 +6,7 @@
 /*   By: me <me@student.42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 21:04:06 by me                #+#    #+#             */
-/*   Updated: 2026/11/29 02:10:12 by me               ###   ########.fr       */
+/*   Updated: 2026/11/29 02:16:06 by me               ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,7 +79,6 @@ static t_parser	attrib_tr_pars(t_obj *o, t_scene *sc)
 	p.passing_f = get_tr_passer();
 	return (p);
 }
-
 
 t_err	get_tr(char *str, t_scene *sc)
 {

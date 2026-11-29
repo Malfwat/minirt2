@@ -6,7 +6,7 @@
 /*   By: me <me@student.42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 17:43:09 by me                #+#    #+#             */
-/*   Updated: 2026/11/24 23:00:05 by me               ###   ########.fr       */
+/*   Updated: 2026/11/29 02:19:11 by me               ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,6 +51,7 @@ bool		cy_hit(t_obj *cy, t_vec3 d, t_vec3 o, t_hit *hit);
 bool		pl_hit(t_obj *pl, t_vec3 d, t_vec3 o, t_hit *hit);
 bool		sp_hit(t_obj *sp, t_vec3 d, t_vec3 o, t_hit *hit);
 bool		co_hit(t_obj *co, t_vec3 d, t_vec3 o, t_hit *hit);
+bool		tr_hit(t_obj *tr, t_vec3 d, t_vec3 o, t_hit *hit);
 
 t_intersect	get_intersect_f(enum e_obj id);
 
