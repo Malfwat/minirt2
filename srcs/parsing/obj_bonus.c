@@ -6,7 +6,7 @@
 /*   By: me <me@student.42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 21:04:06 by me                #+#    #+#             */
-/*   Updated: 2026/11/29 01:46:40 by me               ###   ########.fr       */
+/*   Updated: 2026/11/29 02:10:12 by me               ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,9 +64,9 @@ static t_parser	attrib_tr_pars(t_obj *o, t_scene *sc)
 
 	p.required = 5;
 	p.err = bad_tr_config;
-	p.addr[0] = &o->tr[0];
-	p.addr[1] = &o->tr[1];
-	p.addr[2] = &o->tr[2];
+	p.addr[0] = &o->tr.pos[0];
+	p.addr[1] = &o->tr.pos[1];
+	p.addr[2] = &o->tr.pos[2];
 	p.addr[3] = &o->color;
 	p.addr[4] = &o->intensity;
 	p.addr[5] = &o->exposant;
@@ -93,5 +93,11 @@ t_err	get_tr(char *str, t_scene *sc)
 	err = get_comp(str, &p);
 	if (err != ok)
 		return (err);
+	o.tr.e1 = sub(o.tr.pos[1], o.tr.pos[0]);
+	o.tr.e2 = sub(o.tr.pos[2], o.tr.pos[0]);
+	o.vec = cross(o.tr.e1, o.tr.e2);
+	if (get_norme(o.vec) < 1e-04)
+		return (vector_null);
+	o.vec = normalize(o.vec);
 	return (add_obj(sc, o));
 }

@@ -6,7 +6,7 @@
 #    By: me <me@student.42.fr>                      +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/10/23 19:49:09 by me                #+#    #+#              #
-#    Updated: 2026/11/29 01:19:04 by me               ###   ########.fr        #
+#    Updated: 2026/11/29 02:12:19 by me               ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -92,11 +92,12 @@ BONUS		=	parsing/loop_bonus.c		\
 				rendering/ppm_vec_ops_bonus.c\
 				rendering/get_xy_ppm_bonus.c\
 				obj/render_co_bonus.c	\
+				obj/render_tr_bonus.c \
+				obj/intersect_bonus.c	\
 				rendering/thread_bonus.c	\
 				rendering/rt_mlx_loop_bonus.c\
 				rendering/get_final_color_bonus.c	\
 				rendering/sem_utils_bonus.c\
-				obj/intersect_bonus.c	\
 				main_bonus.c
 
 BUILD	=	.build/

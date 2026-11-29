@@ -6,7 +6,7 @@
 /*   By: me <me@student.42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/23 18:53:51 by me                #+#    #+#             */
-/*   Updated: 2026/11/29 01:13:38 by me               ###   ########.fr       */
+/*   Updated: 2026/11/29 02:08:06 by me               ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,6 +44,13 @@ typedef struct s_ppm
 	unsigned char		*map;
 }	t_ppm;
 
+typedef	struct s_triangle
+{
+	t_vec3	pos[3];
+	t_vec3	e1;
+	t_vec3	e2;
+}	t_tr;
+
 typedef struct s_obj
 {
 	enum e_obj		id;
@@ -54,7 +61,7 @@ typedef struct s_obj
 	double			height;
 	double			checker_size;
 
-	t_vec3			tr[3];
+	t_tr			tr;
 	double			intensity;
 	double			exposant;
 	t_ppm			*texture;
