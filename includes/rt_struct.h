@@ -6,7 +6,7 @@
 /*   By: me <me@student.42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/23 18:53:51 by me                #+#    #+#             */
-/*   Updated: 2026/11/29 02:43:55 by me               ###   ########.fr       */
+/*   Updated: 2026/11/29 02:46:34 by me               ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,8 +49,6 @@ typedef struct s_triangle
 	t_vec3	pos[3];
 	t_vec3	e1;
 	t_vec3	e2;
-	//double	u;
-	//double	v;
 }	t_tr;
 
 typedef struct s_obj
@@ -155,6 +153,9 @@ typedef struct s_hit_data
 	double	t;
 	t_vec3	p;
 	t_vec3	normal;
+
+	double	u;
+	double	v;
 }	t_hit;
 
 typedef struct s_raycast
