@@ -1,0 +1,21 @@
+# Un seul triangle, face camera, pour valider l'intersection.
+#
+# Ligne tr : trois points, puis la couleur, puis l'intensite (obligatoire ici,
+# required vaut 5 pour un triangle). Les champs suivants sont optionnels et se
+# donnent par paliers : exposant, damier, puis les deux textures.
+#
+# Les sommets sont donnes dans le sens direct vu de la camera, donc la normale
+# calculee au parsing pointe vers elle.
+#
+# A lancer depuis la racine du depot :
+#   ./miniRT_bonus scenes/bonus/triangle.rt
+A 0.15 150,170,200
+
+C 0,0,-6 0,0,1 50
+
+L -4,4,-3 1.00 255,240,220
+L 5,1,-2 0.30 150,190,255
+
+pl 0,-3.5,0 0,1,0 120,130,140 0.10 30 0
+
+tr -2,-2,0 2,-2,0 0,2,0 255,120,80 0.50 60

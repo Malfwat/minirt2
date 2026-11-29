@@ -88,16 +88,16 @@ static int	run_case(t_tr_case c, int index)
 	if (!bad && err == ok)
 		bad = (nodes != 1
 				|| sc.obj_lst->id != triangle
-				|| !same_vec(sc.obj_lst->tr[0], c.p0)
-				|| !same_vec(sc.obj_lst->tr[1], c.p1)
-				|| !same_vec(sc.obj_lst->tr[2], c.p2));
+				|| !same_vec(sc.obj_lst->tr.pos[0], c.p0)
+				|| !same_vec(sc.obj_lst->tr.pos[1], c.p1)
+				|| !same_vec(sc.obj_lst->tr.pos[2], c.p2));
 	printf("%-3d %-5s \"%-46s\" attendu=%-3d obtenu=%-3d",
 		index, bad ? "FAIL" : "ok", c.input, (int)c.expected_err, (int)err);
 	if (err == ok && sc.obj_lst)
 		printf("  p0=(%g,%g,%g) p1=(%g,%g,%g) p2=(%g,%g,%g)",
-			sc.obj_lst->tr[0].x, sc.obj_lst->tr[0].y, sc.obj_lst->tr[0].z,
-			sc.obj_lst->tr[1].x, sc.obj_lst->tr[1].y, sc.obj_lst->tr[1].z,
-			sc.obj_lst->tr[2].x, sc.obj_lst->tr[2].y, sc.obj_lst->tr[2].z);
+			sc.obj_lst->tr.pos[0].x, sc.obj_lst->tr.pos[0].y, sc.obj_lst->tr.pos[0].z,
+			sc.obj_lst->tr.pos[1].x, sc.obj_lst->tr.pos[1].y, sc.obj_lst->tr.pos[1].z,
+			sc.obj_lst->tr.pos[2].x, sc.obj_lst->tr.pos[2].y, sc.obj_lst->tr.pos[2].z);
 	printf("\n");
 	free_obj(sc.obj_lst);
 	return (bad);
