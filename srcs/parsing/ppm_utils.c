@@ -6,7 +6,7 @@
 /*   By: me <me@student.42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 18:24:59 by me                #+#    #+#             */
-/*   Updated: 2026/11/26 23:50:45 by me               ###   ########.fr       */
+/*   Updated: 2026/11/30 00:25:11 by me               ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 
 #include <unistd.h>
 
-t_err	pass_wspace(int fd, char *ptr)
+static t_err	pass_wspace(int fd, char *ptr)
 {
 	int		byte_read;
 	char	c;
