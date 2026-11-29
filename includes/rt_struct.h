@@ -6,7 +6,7 @@
 /*   By: me <me@student.42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/23 18:53:51 by me                #+#    #+#             */
-/*   Updated: 2026/11/27 02:37:56 by me               ###   ########.fr       */
+/*   Updated: 2026/11/29 01:13:38 by me               ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,7 @@ enum e_obj
 	cylinder,
 	plan,
 	cone,
+	triangle,
 	amb,
 	light,
 	cam,
@@ -53,6 +54,7 @@ typedef struct s_obj
 	double			height;
 	double			checker_size;
 
+	t_vec3			tr[3];
 	double			intensity;
 	double			exposant;
 	t_ppm			*texture;
@@ -60,7 +62,7 @@ typedef struct s_obj
 	struct s_obj	*next;
 }	t_obj;
 
-# define NB_COMP 10
+# define NB_COMP 11
 
 typedef struct s_light
 {

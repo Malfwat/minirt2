@@ -6,7 +6,7 @@
 /*   By: me <me@student.42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/24 16:58:41 by admoufle          #+#    #+#             */
-/*   Updated: 2026/11/26 21:00:23 by me               ###   ########.fr       */
+/*   Updated: 2026/11/29 01:18:00 by me               ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,8 @@ typedef enum e_err
 	vector_null = -22,
 	invalid_exposant = -23,
 	bad_co_config = -24,
-	bad_ppm_config = -25
+	bad_ppm_config = -25,
+	bad_tr_config = -26
 }	t_err;
 
 #endif /* RT_ERROR_H */

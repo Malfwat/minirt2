@@ -6,7 +6,7 @@
 /*   By: me <me@student.42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/25 14:57:13 by admoufle          #+#    #+#             */
-/*   Updated: 2026/11/27 02:45:18 by me               ###   ########.fr       */
+/*   Updated: 2026/11/29 01:06:18 by me               ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,7 @@
 # define SP "sp"
 # define CY "cy"
 # define CO "co"
+# define TR "tr"
 
 # define SPECULAR 2
 # define CHECKER 1
@@ -57,6 +58,7 @@ t_pass				*get_co_passer(void);
 t_pass				*get_cy_passer(void);
 t_pass				*get_pl_passer(void);
 t_pass				*get_sp_passer(void);
+t_pass				*get_tr_passer(void);
 
 t_err				get_vec3(char *str, void *vec);
 t_err				get_ratio(char *str, void *ratio);
@@ -75,6 +77,7 @@ t_getter			*get_co_getter(void);
 t_getter			*get_cy_getter(void);
 t_getter			*get_pl_getter(void);
 t_getter			*get_sp_getter(void);
+t_getter			*get_tr_getter(void);
 t_getter			*get_light_getter(void);
 t_getter			*get_amb_getter(void);
 t_getter			*get_cam_getter(void);
