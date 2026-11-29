@@ -6,7 +6,7 @@
 /*   By: me <me@student.42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 21:04:06 by me                #+#    #+#             */
-/*   Updated: 2026/11/29 02:16:06 by me               ###   ########.fr       */
+/*   Updated: 2026/11/29 02:34:18 by me               ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,7 +62,7 @@ static t_parser	attrib_tr_pars(t_obj *o, t_scene *sc)
 {
 	t_parser	p;
 
-	p.required = 5;
+	p.required = 4;
 	p.err = bad_tr_config;
 	p.addr[0] = &o->tr.pos[0];
 	p.addr[1] = &o->tr.pos[1];
