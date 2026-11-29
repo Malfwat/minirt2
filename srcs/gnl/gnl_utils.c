@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   gnl_utils.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: admoufle <admoufle@student.42.fr>          +#+  +:+       +#+        */
+/*   By: me <me@student.42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/24 16:46:13 by admoufle          #+#    #+#             */
-/*   Updated: 2026/10/25 14:36:41 by admoufle         ###   ########.fr       */
+/*   Updated: 2026/11/29 23:27:48 by me               ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,17 +17,22 @@ void	free_gnl(t_buf **head)
 {
 	t_buf	*lst;
 	void	*tmp;
+	int		i;
 
-	if (!*head)
-		return ;
-	lst = *head;
-	*head = NULL;
-	while (lst)
+
+	i = 0;
+	while (i < FD_MAX)
 	{
-		tmp = lst;
-		free(lst->ptr);
-		lst = lst->next;
-		free(tmp);
+		lst = head[i];
+		head[i] = NULL;
+		while (lst)
+		{
+			tmp = lst;
+			free(lst->ptr);
+			lst = lst->next;
+			free(tmp);
+		}
+		i++;
 	}
 }
 

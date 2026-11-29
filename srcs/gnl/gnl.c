@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   gnl.c                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: admoufle <admoufle@student.42.fr>          +#+  +:+       +#+        */
+/*   By: me <me@student.42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/23 20:09:54 by me                #+#    #+#             */
-/*   Updated: 2026/10/25 14:55:23 by admoufle         ###   ########.fr       */
+/*   Updated: 2026/11/29 23:28:16 by me               ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -95,18 +95,18 @@ char	*concate_and_stash(t_buf **head)
 
 char	*gnl(int const fd)
 {
-	static t_buf	*head;
+	static t_buf	*head[4096];
 	int				ret;
 
 	if (fd < 0)
-		return (free_gnl(&head), NULL);
-	while (!head || !ft_strchr(get_last_node(head)->ptr, '\n'))
+		return (free_gnl(head), NULL);
+	while (!head[fd] || !ft_strchr(get_last_node(head[fd])->ptr, '\n'))
 	{
-		ret = read_and_put_next(&head, fd);
+		ret = read_and_put_next(&head[fd], fd);
 		if (ret < 0)
-			return (free_gnl(&head), NULL);
+			return (free_gnl(&head[fd]), NULL);
 		else if (ret == 0)
 			break ;
 	}
-	return (concate_and_stash(&head));
+	return (concate_and_stash(&head[fd]));
 }
