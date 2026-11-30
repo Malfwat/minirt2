@@ -35,7 +35,7 @@ int	main(void)
 	int	code;
 
 	code = -1;
-	while (code >= -25)
+	while (code >= -26)
 	{
 		check(err_message(code)[0] != 0, "message non vide");
 		check(strcmp(err_message(code), "Unknown error") != 0, "message connu");
@@ -43,7 +43,7 @@ int	main(void)
 	}
 	check(!strcmp(err_message(ok), "Unknown error"), "ok -> Unknown");
 	check(!strcmp(err_message(syscall_err), "Unknown error"), "syscall -> Unknown");
-	check(!strcmp(err_message(-26), "Unknown error"), "-26 -> Unknown");
+	check(!strcmp(err_message(-27), "Unknown error"), "-27 -> Unknown");
 	check(!strcmp(err_message(-999), "Unknown error"), "-999 -> Unknown");
 	check(!strcmp(err_message(bad_color_format), "Bad color format"), "texte -1");
 	check(!strcmp(err_message(ext), "Bad file extension"), "texte -6");

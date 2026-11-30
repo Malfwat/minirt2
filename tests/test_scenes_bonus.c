@@ -67,7 +67,8 @@ static t_counts	count_in_file(const char *path)
 	while (line)
 	{
 		if (starts_with(line, "sp") || starts_with(line, "pl")
-			|| starts_with(line, "cy") || starts_with(line, "co"))
+			|| starts_with(line, "cy") || starts_with(line, "co")
+			|| starts_with(line, "tr"))
 			c.objs++;
 		if (starts_with(line, "L"))
 			c.lights++;
