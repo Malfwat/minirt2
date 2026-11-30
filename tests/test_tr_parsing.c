@@ -13,14 +13,14 @@
 /*
 ** Parsing de la ligne triangle.
 **
-**   "x1,y1,z1  x2,y2,z2  x3,y3,z3  r,g,b  intensite"        5 champs
-**   plus [exposant]                                         6 champs
+**   "x1,y1,z1  x2,y2,z2  x3,y3,z3  r,g,b"                  4 champs
+**   plus [intensite] [exposant]                             6 champs
 **   plus [taille_damier]                                    7 champs
 **   plus [texture] [normales]                               9 champs
 **
-** `required` vaut 5 dans attrib_tr_pars, donc l'intensite fait partie du
-** minimum : une ligne de trois points et une couleur est refusee. C'est un
-** choix, pas une evidence — `sp` et `co` n'exigent que trois champs.
+** `required` vaut 4 dans attrib_tr_pars : trois points et une couleur
+** suffisent. Les optionnels vont par paliers, donc 5 champs est REFUSE — il
+** tombe entre le minimum et le premier palier.
 **
 ** Les champs optionnels se donnent par paliers, jamais un par un : get_comp
 ** n'accepte que `required`, puis `+ SPECULAR` (intensite ET exposant, donc
@@ -47,6 +47,7 @@
 #include <stdio.h>
 #include <string.h>
 
+void	free_hash_table(t_hash *table[]);
 t_err	get_tr(char *str, t_scene *sc);
 
 typedef struct s_tr_case
@@ -100,6 +101,8 @@ static int	run_case(t_tr_case c, int index)
 			sc.obj_lst->tr.pos[2].x, sc.obj_lst->tr.pos[2].y, sc.obj_lst->tr.pos[2].z);
 	printf("\n");
 	free_obj(sc.obj_lst);
+	if (sc.table)
+		free_hash_table(sc.table);
 	return (bad);
 }
 
