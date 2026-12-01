@@ -6,7 +6,7 @@
 /*   By: me <me@student.42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 23:39:06 by me                #+#    #+#             */
-/*   Updated: 2026/12/01 01:09:36 by me               ###   ########.fr       */
+/*   Updated: 2026/12/01 15:19:30 by me               ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -162,7 +162,30 @@ t_err	add_comp(char *str, t_objfile_comp **head, enum e_objfile_comp comp)
 	return (ok);
 }
 
-t_err	get_comp_tab(t_fd fd, t_objfile_comp *tab[3], int count[4])
+t_err	obj_to_tr(char *str, t_objfile_comp *tabs[3], t_obj **head)
+{
+	t_obj	tr;
+	int		nb_corner;
+	int		i;
+
+	nb_corner = ft_count_word(str, RT_WSPACE);
+	if (nb_corner < 3)
+		return (bad_tr_config);
+	i = 0;
+	printf("nb_corner:%i, str:-%s-\n", nb_corner, str);
+	while (i < nb_corner)
+	{
+		printf("%i/%i/%i\t", str[0] - '0', str[2] - '0', str[4] - '0');
+		str = ft_strchr_set(str, RT_WSPACE);
+		if (str)
+			str += pass_wspace(str);
+		i++;
+	}
+	printf("\n");
+	return (ok);
+}
+
+t_err	get_comp_tabs(t_fd fd, t_objfile_comp *tab[3], int count[4], t_objfile_comp *ddd[3])
 {
 	enum e_objfile_comp	type;
 	void				*garbage;
@@ -174,35 +197,84 @@ t_err	get_comp_tab(t_fd fd, t_objfile_comp *tab[3], int count[4])
 	{
 		garbage = str;
 		str += pass_wspace(str);
+		if (!*str || *str == '#')
+		{
+			free(garbage);
+			str = gnl(fd);
+			continue ;
+		}
 		null_terminate_component(str);
-		type = get_type(str + pass_wspace(str));
-		if (type != none_count)
+		type = get_type(str);
+		if (type == f)
+			break ;
+		str = str + ft_strlen(str) + 1;
+		if (type != none_count && type != f)
 		{
 			count[type]++;
-			err = add_comp(str + ft_strlen(str) + 1, &tab[type], type);
+			err = add_comp(str, &tab[type], type);
 			if (err != ok)
 				return (free_objfile_comp_tab(tab), err);
 		}
 		free(garbage);
 		str = gnl(fd);
 	}
+	if (lsts_to_tabs(tab, ddd, count) != ok)
+		return (syscall_err);
+	while (str)
+	{
+		garbage = str;
+		str += pass_wspace(str);
+		if (!*str || *str == '#')
+		{
+			free(garbage);
+			str = gnl(fd);
+			continue ;
+		}
+		null_terminate_component(str);
+		type = get_type(str);
+		if (type != f)
+			return (gnl(FREE_GNL), bad_tr_config);
+		str = str + ft_strlen(str) + 1;
+		obj_to_tr(str, ddd, NULL);
+		free(garbage);
+		str = gnl(fd);
+	}
+	
 	return (ok);
 }
 
-t_err	parse_obj_file(t_fd	fd)
+t_err	lsts_to_tabs(t_objfile_comp *lsts[3], t_objfile_comp *tabs[3], int count[4])
+{
+	tabs[v] = apex_lst_to_tab(&lsts[v], count[v]);
+	if (!tabs[v])
+		return (free_objfile_comp_tab(tabs), syscall_err);
+	tabs[vt] = apex_lst_to_tab(&lsts[vt], count[vt]);
+	if (!tabs[vt])
+		return (free_objfile_comp_tab(tabs), syscall_err);
+	tabs[vn] = apex_lst_to_tab(&lsts[vn], count[vn]);
+	if (!tabs[vn])
+		return (free_objfile_comp_tab(tabs), syscall_err);
+	return (ok);
+}
+
+t_err	parse_obj_file(t_fd	fd, t_obj **tr_lst)
 {
 	t_objfile_comp	*lsts[3];
 	t_objfile_comp	*tab[3];
 	int				count[4];
+	t_err			err;
 
 	ft_bzero(lsts, sizeof(t_objfile_comp *) * 3);
 	ft_bzero(tab, sizeof(t_objfile_comp *) * 3);
 	ft_bzero(count, sizeof(int) * 4);
 
-	if (get_comp_tab(fd, lsts, count) != ok)
-		return (1);
-	tab[v] = apex_lst_to_tab(&lsts[v], count[v]);
-	if (!tab[v])
-		return (free_objfile_comp_tab(lsts), free_objfile_comp_tab(tab), 0);	
-	return (free_objfile_comp_tab(lsts), free_objfile_comp_tab(tab), 0);
+	(void)tr_lst;
+	err = get_comp_tabs(fd, lsts, count, tab);
+	close(fd);
+	if (err != ok)
+		return (err);
+	//err = lsts_to_tabs(lsts, tab, count);
+	//if (err != ok)
+		//return (free_objfile_comp_tab(lsts), err);
+	return (free_objfile_comp_tab(tab), ok);
 }
